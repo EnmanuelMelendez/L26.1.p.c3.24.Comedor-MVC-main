@@ -50,6 +50,9 @@ export default class Cl_cComedor {
       pastelitosRestantes: this.mComedor.pastelitosRestantes(),
       jugosRestantes: this.mComedor.jugosRestantes(),
       dineroRecibido: this.mComedor.dineroRecibido(),
+      cantidadComensales: this.mComedor.cantidadComensales(),
+      nombreUltimoComensal: String(this.mComedor.nombreUltimoComensal()),
+      MayorConsumo: this.mComedor.MayorConsumo(),
     });
   }
 
@@ -68,6 +71,9 @@ export default class Cl_cComedor {
           pastelitosRestantes: this.mComedor.pastelitosRestantes(),
           jugosRestantes: this.mComedor.jugosRestantes(),
           dineroRecibido: this.mComedor.dineroRecibido(),
+          cantidadComensales: this.mComedor.cantidadComensales(),
+          nombreUltimoComensal: String(this.mComedor.nombreUltimoComensal()),
+          MayorConsumo: this.mComedor.MayorConsumo(),
         });
       }
     });

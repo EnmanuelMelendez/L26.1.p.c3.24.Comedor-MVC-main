@@ -11,6 +11,7 @@
       <h2>El Comedor</h2>
       <button id="body_btNuevoComensal">Nuevo Comensal</button><br />
       <section
+      
         id="Comensal"
         hidden
         style="
@@ -55,7 +56,19 @@
         <button id="Comensal_btCancelar">Cancelar</button>
         <button id="Comensal_btAceptar">Aceptar</button>
       </section>
-      <hr />
+      <hr>
+      <div>
+        Cantidad de comensales: <span id="body_lblCantidadComensales">0</span>
+      </div>
+      <div>
+        Nombre del ultimo comensal: <span id="body_lblNombreUltimoComensal"></span>
+      </div>
+      <div>
+        Mayor consumo: <span id="body_lblMayorConsumo">0</span>
+      </div>
+      <div>
+        procesos usados: length, push, forEach      
+        <hr/>
       <table>
         <thead>
           <tr>
@@ -74,6 +87,8 @@
       </div>
       <div>Jugos restantes: <span id="body_lblJugosRestantes">0</span></div>
       <div>Dinero recibido: Bs.<span id="body_lblDineroRecibido">0</span></div>
+      <hr>
+      
     </section>
 
     <script type="module">

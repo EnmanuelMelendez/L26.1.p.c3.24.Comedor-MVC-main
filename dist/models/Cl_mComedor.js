@@ -6,6 +6,26 @@ export default class Cl_mComedor {
     agregarComensal(Comensal) {
         this.comensales.push(Comensal);
     }
+    cantidadComensales() {
+        return this.comensales.length;
+    }
+    nombreUltimoComensal() {
+        if (this.comensales.length === 0)
+            return 0;
+        return this.comensales[this.comensales.length - 1].nombre;
+    }
+    MayorConsumo() {
+        if (this.comensales.length === 0)
+            return 0;
+        let mayor = this.comensales[0].calcularTotal();
+        this.comensales.forEach((Comensal) => {
+            const total = Comensal.calcularTotal();
+            if (total > mayor) {
+                mayor = total;
+            }
+        });
+        return mayor;
+    }
     validarDisponibilidad(Comensal) {
         if (Comensal.tipoComida === "empanada" && Comensal.cantidad > this.empanadasRestantes()) {
             return `No hay suficientes empanadas. Solo quedan ${this.empanadasRestantes()}.`;

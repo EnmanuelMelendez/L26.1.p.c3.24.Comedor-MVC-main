@@ -1,5 +1,8 @@
 const html = String.raw;
 export default class Cl_vComedor {
+    lblCantidadComensales;
+    lblNombreUltimoComensal;
+    lblMayorConsumo;
     lblEmpanadasRestantes;
     lblPastelitosRestantes;
     lblJugosRestantes;
@@ -10,6 +13,9 @@ export default class Cl_vComedor {
     constructor() {
         this.vista = document.getElementById("body");
         this.btNuevoComensal = document.getElementById("body_btNuevoComensal");
+        this.lblCantidadComensales = document.getElementById("body_lblCantidadComensales");
+        this.lblNombreUltimoComensal = document.getElementById("body_lblNombreUltimoComensal");
+        this.lblMayorConsumo = document.getElementById("body_lblMayorConsumo");
         this.lblEmpanadasRestantes = document.getElementById("body_lblEmpanadasRestantes");
         this.lblPastelitosRestantes = document.getElementById("body_lblPastelitosRestantes");
         this.lblJugosRestantes = document.getElementById("body_lblJugosRestantes");
@@ -19,7 +25,7 @@ export default class Cl_vComedor {
     onNuevoComensal(callback) {
         this.btNuevoComensal.onclick = callback;
     }
-    mostrarComensales({ Comensales, empanadasRestantes, pastelitosRestantes, jugosRestantes, dineroRecibido, }) {
+    mostrarComensales({ Comensales, cantidadComensales, nombreUltimoComensal, MayorConsumo, empanadasRestantes, pastelitosRestantes, jugosRestantes, dineroRecibido, }) {
         this.tbComensales.innerHTML = "";
         Comensales.forEach((Comensal) => {
             const tr = document.createElement("tr");
@@ -29,6 +35,9 @@ export default class Cl_vComedor {
       `;
             this.tbComensales.appendChild(tr);
         });
+        this.lblCantidadComensales.innerHTML = cantidadComensales.toString();
+        this.lblNombreUltimoComensal.innerHTML = nombreUltimoComensal;
+        this.lblMayorConsumo.innerHTML = MayorConsumo.toString();
         this.lblEmpanadasRestantes.innerHTML = empanadasRestantes.toString();
         this.lblPastelitosRestantes.innerHTML = pastelitosRestantes.toString();
         this.lblJugosRestantes.innerHTML = jugosRestantes.toString();

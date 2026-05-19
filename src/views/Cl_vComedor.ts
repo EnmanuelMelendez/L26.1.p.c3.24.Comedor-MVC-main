@@ -4,6 +4,9 @@ import Cl_mComensal from "../models/Cl_mComensal";
 const html = String.raw;
 
 export default class Cl_vComedor implements I_vComedor {
+  lblCantidadComensales: HTMLLabelElement;
+  lblNombreUltimoComensal: HTMLLabelElement;
+  lblMayorConsumo: HTMLLabelElement;
   lblEmpanadasRestantes: HTMLLabelElement;
   lblPastelitosRestantes: HTMLLabelElement;
   lblJugosRestantes: HTMLLabelElement;
@@ -16,6 +19,15 @@ export default class Cl_vComedor implements I_vComedor {
     this.btNuevoComensal = document.getElementById(
       "body_btNuevoComensal",
     ) as HTMLButtonElement;
+    this.lblCantidadComensales = document.getElementById(
+      "body_lblCantidadComensales",
+    ) as HTMLLabelElement;
+    this.lblNombreUltimoComensal = document.getElementById(
+      "body_lblNombreUltimoComensal",
+    ) as HTMLLabelElement;
+    this.lblMayorConsumo = document.getElementById(
+      "body_lblMayorConsumo",
+    ) as HTMLLabelElement;
     this.lblEmpanadasRestantes = document.getElementById(
       "body_lblEmpanadasRestantes",
     ) as HTMLLabelElement;
@@ -37,12 +49,19 @@ export default class Cl_vComedor implements I_vComedor {
   }
   mostrarComensales({
     Comensales,
+    cantidadComensales,
+    nombreUltimoComensal,
+    MayorConsumo,
     empanadasRestantes,
     pastelitosRestantes,
     jugosRestantes,
     dineroRecibido,
   }: {
     Comensales: Cl_mComensal[];
+    cantidadComensales: number;
+    nombreUltimoComensal: string;
+    MayorConsumo: number;
+    comensalMayorConsumo: number;
     empanadasRestantes: number;
     pastelitosRestantes: number;
     jugosRestantes: number;
@@ -57,6 +76,9 @@ export default class Cl_vComedor implements I_vComedor {
       `;
       this.tbComensales.appendChild(tr);
     });
+    this.lblCantidadComensales.innerHTML = cantidadComensales.toString();
+    this.lblNombreUltimoComensal.innerHTML = nombreUltimoComensal;
+    this.lblMayorConsumo.innerHTML = MayorConsumo.toString();
     this.lblEmpanadasRestantes.innerHTML = empanadasRestantes.toString();
     this.lblPastelitosRestantes.innerHTML = pastelitosRestantes.toString();
     this.lblJugosRestantes.innerHTML = jugosRestantes.toString();
